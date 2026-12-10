@@ -12,3 +12,11 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+# Sample images and videos (not for public upload)
+sample_images/
+*.mp4
+*.mov
+*.avi
+
+# Streamlit secrets
+.streamlit/secrets.toml

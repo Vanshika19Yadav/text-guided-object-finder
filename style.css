@@ -1,0 +1,228 @@
+/* style.css — all custom styling for SceneSense AI
+   Injected into Streamlit via st.markdown(unsafe_allow_html=True)        */
+
+/* ── Google Fonts ──────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+/* ── Global font override ───────────────────────────────────────────────── */
+html, body, [class*="css"] {
+    font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+/* ── Hide remaining Streamlit chrome ────────────────────────────────────── */
+/* Footer "Made with Streamlit" */
+footer { visibility: hidden; }
+/* Top-right hamburger menu (belt-and-braces alongside toolbarMode=minimal) */
+#MainMenu { visibility: hidden; }
+/* Deploy button */
+.stDeployButton { display: none; }
+
+/* ── Hero section ───────────────────────────────────────────────────────── */
+
+/* Flex row: logo on the left, text block on the right */
+.hero-row {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;      /* wraps to two rows on narrow screens */
+    margin-bottom: 0.5rem;
+}
+
+/* Logo image inside the hero */
+.hero-logo {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;       /* never squash the logo */
+    border-radius: 20px;  /* matches the SVG's rounded corners */
+    /* subtle glow that matches the brand colour */
+    filter: drop-shadow(0 0 12px #b081ff66);
+}
+
+/* Text block sits to the right of the logo */
+.hero-text {
+    flex: 1;              /* takes all remaining horizontal space */
+    min-width: 220px;     /* prevents it from getting too narrow */
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #b081ff 0%, #4ecdc4 60%, #3b4cca 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+}
+
+.hero-tagline {
+    font-size: 1.15rem;
+    color: #a09ec0;
+    margin-bottom: 1.2rem;
+}
+
+/* ── Badge pills ────────────────────────────────────────────────────────── */
+.badge-row {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+.badge {
+    background: #181c3a;
+    border: 1px solid #b081ff55;
+    color: #b081ff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;   /* fully rounded pill shape */
+    letter-spacing: 0.03em;
+}
+
+/* ── Example chip buttons ───────────────────────────────────────────────── */
+/* Streamlit renders st.button as a <button> inside a stButton div.
+   We target that specific wrapper to style only chip buttons.            */
+div[data-testid="stHorizontalBlock"] div.stButton > button {
+    background: #181c3a;
+    border: 1px solid #b081ff66;
+    color: #b081ff;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    padding: 0.3rem 1rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+div[data-testid="stHorizontalBlock"] div.stButton > button:hover {
+    background: #b081ff22;
+    border-color: #b081ff;
+    box-shadow: 0 0 10px #b081ff55;
+}
+
+/* ── Analyse button ─────────────────────────────────────────────────────── */
+/* The analyse button sits in its own column so we can target it via its
+   parent container class added in app.py using st.markdown.              */
+.analyse-btn > div > button {
+    background: linear-gradient(90deg, #b081ff, #3b4cca);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    padding: 0.7rem 2.5rem;
+    width: 100%;
+    transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+.analyse-btn > div > button:hover {
+    opacity: 0.88;
+    box-shadow: 0 0 18px #b081ff88;
+}
+
+/* ── Result card wrapper ────────────────────────────────────────────────── */
+.result-card {
+    background: #181c3a;
+    border: 1px solid #b081ff33;
+    border-radius: 16px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.25s ease;
+    animation: fadeIn 0.4s ease;
+}
+.result-card:hover {
+    box-shadow: 0 0 20px #b081ff44;
+}
+
+/* ── Object grid card ───────────────────────────────────────────────────── */
+.obj-card {
+    background: #0f1226;
+    border: 1px solid #b081ff22;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    text-align: center;
+    transition: box-shadow 0.2s ease;
+    animation: fadeIn 0.5s ease;
+}
+.obj-card:hover {
+    box-shadow: 0 0 14px #b081ff55;
+}
+.obj-emoji  { font-size: 2rem; margin-bottom: 0.2rem; }
+.obj-name   { font-size: 0.82rem; font-weight: 600; color: #f1f0ff; }
+.obj-count  { font-size: 0.75rem; color: #a09ec0; margin-bottom: 0.4rem; }
+.obj-conf   { font-size: 0.8rem;  color: #b081ff; font-weight: 700; }
+
+/* ── Scene summary callout ──────────────────────────────────────────────── */
+.callout {
+    background: #1e1b4b;
+    border-left: 4px solid #b081ff;
+    border-radius: 0 10px 10px 0;
+    padding: 0.75rem 1.1rem;
+    color: #e0d9ff;
+    font-size: 0.95rem;
+    margin: 0.8rem 0 1rem 0;
+    animation: fadeIn 0.4s ease;
+}
+
+/* ── Coming soon card ───────────────────────────────────────────────────── */
+.coming-soon {
+    background: #181c3a;
+    border: 1px dashed #b081ff55;
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #a09ec0;
+    margin-top: 2rem;
+}
+.coming-soon h3 { color: #b081ff; margin-bottom: 0.5rem; }
+
+/* ── About card ─────────────────────────────────────────────────────────── */
+.about-card {
+    background: #181c3a;
+    border: 1px solid #b081ff33;
+    border-radius: 16px;
+    padding: 1.8rem 2rem;
+    color: #d0cce8;
+    line-height: 1.75;
+    animation: fadeIn 0.4s ease;
+}
+.about-card h3 { color: #b081ff; margin-top: 1.2rem; margin-bottom: 0.4rem; }
+.about-card ul { padding-left: 1.3rem; }
+.about-card li { margin-bottom: 0.3rem; }
+
+/* ── Fade-in animation ──────────────────────────────────────────────────── */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── Key-frame card ─────────────────────────────────────────────────────── */
+.keyframe-card {
+    background: #0f1226;
+    border: 1px solid #b081ff33;
+    border-radius: 12px;
+    padding: 0.6rem;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+.keyframe-label {
+    font-size: 0.78rem;
+    color: #b081ff;
+    font-weight: 600;
+    margin-top: 0.4rem;
+}
+
+/* ── Video obj-count line (reuses obj-card but peak_count replaces conf) ── */
+.obj-peak { font-size: 0.75rem; color: #4ecdc4; font-weight: 600; }
+.obj-seen { font-size: 0.72rem; color: #6b6a8a; }
+
+/* ── Sidebar tweaks ─────────────────────────────────────────────────────── */
+section[data-testid="stSidebar"] {
+    background: #181c3a;
+    border-right: 1px solid #b081ff22;
+}
+.sidebar-about {
+    font-size: 0.78rem;
+    color: #6b6a8a;
+    line-height: 1.6;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #b081ff22;
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Gradient: purple top-left to deep blue bottom-right -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#b081ff"/>
+      <stop offset="100%" stop-color="#3b4cca"/>
+    </linearGradient>
+
+    <!-- Softer inner glow on the eye iris -->
+    <radialGradient id="irisGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#d0c0ff" stop-opacity="0.80"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ── Background: rounded square with gradient ── -->
+  <rect x="4" y="4" width="120" height="120" rx="28" ry="28"
+        fill="url(#bgGrad)"/>
+
+  <!-- ── Viewfinder corners (camera scan-frame, white) ──
+       Four L-shaped corner marks drawn with thick rounded lines.
+       Each corner is two short lines meeting at 90°.             -->
+
+  <!-- stroke properties shared by all corner lines -->
+  <!-- top-left corner -->
+  <polyline points="22,42 22,22 42,22"
+            fill="none" stroke="white" stroke-width="6"
+            stroke-linecap="round" stroke-linejoin="round"
+            opacity="0.90"/>
+  <!-- top-right corner -->
+  <polyline points="86,22 106,22 106,42"
+            fill="none" stroke="white" stroke-width="6"
+            stroke-linecap="round" stroke-linejoin="round"
+            opacity="0.90"/>
+  <!-- bottom-left corner -->
+  <polyline points="22,86 22,106 42,106"
+            fill="none" stroke="white" stroke-width="6"
+            stroke-linecap="round" stroke-linejoin="round"
+            opacity="0.90"/>
+  <!-- bottom-right corner -->
+  <polyline points="106,86 106,106 86,106"
+            fill="none" stroke="white" stroke-width="6"
+            stroke-linecap="round" stroke-linejoin="round"
+            opacity="0.90"/>
+
+  <!-- ── Eye shape (white outline, no fill) ──
+       Drawn as two cubic Bézier arcs meeting at the left and right tips,
+       forming a classic almond eye outline.                              -->
+  <path d="M 30,64 C 40,46 88,46 98,64 C 88,82 40,82 30,64 Z"
+        fill="white" opacity="0.12"/>
+  <path d="M 30,64 C 40,46 88,46 98,64 C 88,82 40,82 30,64 Z"
+        fill="none" stroke="white" stroke-width="3.5"
+        stroke-linecap="round" stroke-linejoin="round"
+        opacity="0.90"/>
+
+  <!-- ── Iris: filled circle in the centre of the eye ── -->
+  <circle cx="64" cy="64" r="13" fill="url(#irisGrad)" opacity="0.95"/>
+
+  <!-- ── Pupil: small dark circle inside the iris ── -->
+  <circle cx="64" cy="64" r="6" fill="#1a1040" opacity="0.80"/>
+
+  <!-- ── Specular highlight: tiny white dot, top-right of pupil ── -->
+  <circle cx="68" cy="60" r="2.5" fill="white" opacity="0.90"/>
+</svg>
